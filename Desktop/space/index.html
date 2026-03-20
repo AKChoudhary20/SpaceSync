@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Massing Editor</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Import map for Three.js and dependencies -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@latest/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@latest/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <!-- Properties Panel -->
+    <div id="properties-panel" class="properties-panel hidden">
+        <h3>Properties</h3>
+        <div class="property-group">
+            <label for="prop-name">Name</label>
+            <input type="text" id="prop-name" placeholder="Block A">
+        </div>
+        <div class="property-group">
+            <label for="prop-width">Width (m)</label>
+            <input type="number" id="prop-width" min="1" step="0.5">
+        </div>
+        <div class="property-group">
+            <label for="prop-depth">Depth (m)</label>
+            <input type="number" id="prop-depth" min="1" step="0.5">
+        </div>
+        <div class="property-group">
+            <label for="prop-height">Height (m)</label>
+            <input type="number" id="prop-height" min="1" step="0.5">
+        </div>
+        <div class="property-group">
+            <button id="export-btn" class="btn-export">📥 Export as JSON</button>
+        </div>
+        <div class="property-group">
+            <button id="delete-btn" class="btn-danger">Delete Selected</button>
+        </div>
+    </div>
+
+    <!-- Status Bar -->
+    <div id="status-bar" class="status-bar">
+        <div id="status-text" class="status-text">Ready</div>
+        <div id="far-display" class="far-display">FAR: 0.00</div>
+    </div>
+
+    <!-- Sun Shadow Control Panel -->
+    <div id="sun-control" class="sun-control">
+        <div class="sun-control-title">☀️ Sun Shadow</div>
+        <div class="sun-slider-group">
+            <label for="sun-time-slider">Time: <span id="sun-time-display">12:00 PM</span></label>
+            <input type="range" id="sun-time-slider" min="6" max="18" step="0.5" value="12">
+        </div>
+    </div>
+
+    <!-- Section Cut View Toggle -->
+    <div id="section-cut-control" class="section-cut-control">
+        <button id="section-cut-btn" class="btn-section-cut">📐 Section View</button>
+        <canvas id="section-cut-canvas" style="display: none; position: absolute; top: 0; left: 0; background: white; border: 2px solid #333;"></canvas>
+    </div>
+
+    <!-- Instructions -->
+    <div id="instructions" class="instructions">
+        <p><strong>Click</strong> to place | <strong>Shift+Click</strong> to multi-select</p>
+        <p><strong>Ctrl+Click</strong> mass to stack | <strong>Shift+Drag</strong> to move</p>
+        <p><strong>Del</strong> Delete | <strong>Ctrl+Z</strong> Undo | <strong>Ctrl+Y</strong> Redo | <strong>R</strong> Reset</p>
+        <p><strong>Red</strong> = Overlapping masses</p>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>

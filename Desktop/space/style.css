@@ -1,0 +1,589 @@
+:root {
+    --primary-color: #0f172a;
+    --secondary-color: #3b82f6;
+    --accent-color: #06b6d4;
+    --success-color: #10b981;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --border-color: #e5e7eb;
+    --text-color: #1f2937;
+    --text-light: #6b7280;
+    --bg-color: #f9fafb;
+    --panel-bg: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --hover-bg: #f3f4f6;
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    background: #0a0e27;
+    color: #e5e7eb;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #0a0e27;
+    background-image:
+        radial-gradient(1px 1px at 5% 10%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 12% 25%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 18% 5%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 25% 40%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 30% 15%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 35% 60%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 42% 30%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 48% 75%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 52% 20%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 58% 50%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 65% 35%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 70% 80%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 75% 10%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 80% 55%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 85% 25%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 90% 70%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 95% 40%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 8% 70%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 15% 85%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 22% 55%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 38% 85%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 45% 10%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 62% 15%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 72% 45%, white, white 1px, transparent 1px),
+        radial-gradient(1px 1px at 88% 15%, white, white 1px, transparent 1px);
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    pointer-events: none;
+    z-index: 5;
+    animation: twinkle 5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+
+#canvas-container {
+    width: 90vw;
+    height: 85vh;
+    background: transparent;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    border-radius: 20px;
+    box-shadow: 0 0 80px rgba(59, 130, 246, 0.15);
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+    border: none;
+    outline: none;
+    padding: 0;
+    margin: 0;
+    background: transparent !important;
+}
+
+/* ===== PROPERTIES PANEL ===== */
+.properties-panel {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 16px;
+    padding: 24px;
+    width: 300px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(59, 130, 246, 0.1);
+    z-index: 100;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.properties-panel.hidden {
+    display: none;
+}
+
+.properties-panel h3 {
+    margin: 0 0 20px 0;
+    font-size: 18px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+}
+
+.property-group {
+    margin-bottom: 16px;
+}
+
+.property-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+}
+
+.property-group input {
+    width: 100%;
+    padding: 10px 12px;
+    border: 2px solid rgba(59, 130, 246, 0.3);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    background: rgba(30, 41, 59, 0.8);
+    color: #e5e7eb;
+}
+
+.property-group input:hover {
+    border-color: var(--secondary-color);
+    background: rgba(30, 41, 59, 1);
+}
+
+.property-group input::placeholder {
+    color: rgba(229, 231, 235, 0.5);
+}
+button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    width: 100%;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+}
+
+.btn-danger:active {
+    transform: translateY(-1px);
+}
+
+.btn-export {
+    background: linear-gradient(135deg, #3b82f6, #06b6d4);
+    color: white;
+    box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+}
+
+.btn-export:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-export:active {
+    transform: translateY(-1px);
+}
+
+/* ===== STATUS BAR ===== */
+.status-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: linear-gradient(90deg, var(--primary-color), #1e293b);
+    color: white;
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    font-size: 13px;
+    z-index: 99;
+    justify-content: space-between;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ===== SUN CONTROL PANEL ===== */
+.sun-control {
+    position: fixed;
+    bottom: 80px;
+    right: 20px;
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 16px;
+    padding: 20px;
+    width: 280px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(245, 158, 11, 0.1);
+    animation: slideInUp 0.3s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.sun-control-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fbbf24;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.sun-slider-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sun-slider-group label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#sun-time-display {
+    color: #fbbf24;
+    font-weight: 700;
+    font-size: 13px;
+}
+
+#sun-time-slider {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(59, 130, 246, 0.2);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+}
+
+#sun-time-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(251, 191, 36, 0.4);
+    transition: all 0.2s ease;
+}
+
+#sun-time-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.6);
+}
+
+#sun-time-slider::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fbbf24, #f59e0b);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 8px rgba(251, 191, 36, 0.4);
+    transition: all 0.2s ease;
+}
+
+#sun-time-slider::-moz-range-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 12px rgba(251, 191, 36, 0.6);
+}
+
+/* ===== SECTION CUT CONTROL ===== */
+.section-cut-control {
+    position: fixed;
+    bottom: 80px;
+    left: 20px;
+    z-index: 100;
+}
+
+.btn-section-cut {
+    background: linear-gradient(135deg, #8b5cf6, #6366f1);
+    color: white;
+    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    padding: 11px 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    width: auto;
+}
+
+.btn-section-cut:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+}
+
+.btn-section-cut:active {
+    transform: translateY(-1px);
+}
+
+.btn-section-cut.active {
+    background: linear-gradient(135deg, #ec4899, #f43f5e);
+    box-shadow: 0 4px 15px rgba(244, 63, 94, 0.3);
+}
+
+#section-cut-canvas {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 101;
+}
+
+.status-text {
+    flex: 1;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.far-display {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--accent-color);
+    letter-spacing: 0.5px;
+    background: rgba(6, 182, 212, 0.1);
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid rgba(6, 182, 212, 0.3);
+    transition: all 0.3s ease;
+}
+
+.far-display:hover {
+    background: rgba(6, 182, 212, 0.15);
+    border-color: rgba(6, 182, 212, 0.5);
+}
+
+.far-display.warning {
+    color: var(--warning-color);
+    background: rgba(245, 158, 11, 0.1);
+    border-color: rgba(245, 158, 11, 0.3);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* ===== INSTRUCTIONS PANEL ===== */
+.instructions {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 16px;
+    padding: 20px;
+    font-size: 12px;
+    max-width: 330px;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(59, 130, 246, 0.1);
+    animation: slideInLeft 0.3s ease-out;
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.instructions p {
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: #e5e7eb;
+    font-weight: 500;
+}
+
+.instructions p:last-child {
+    margin-bottom: 0;
+}
+
+.instructions strong {
+    color: var(--secondary-color);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ===== SCROLLBAR STYLING ===== */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #2563eb, #0891b2);
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 768px) {
+    .properties-panel {
+        width: calc(100vw - 40px);
+        right: 20px;
+        left: 20px;
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .instructions {
+        width: calc(100vw - 40px);
+        max-width: 100%;
+        padding: 16px;
+        font-size: 11px;
+    }
+
+    .status-bar {
+        height: 50px;
+        padding: 0 16px;
+    }
+
+    .far-display {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .properties-panel {
+        width: calc(100vw - 20px);
+        right: 10px;
+        left: 10px;
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .instructions {
+        width: calc(100vw - 20px);
+        right: 10px;
+        left: 10px;
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .status-bar {
+        height: 45px;
+        padding: 0 12px;
+        font-size: 11px;
+    }
+
+    button {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+
+    .property-group input {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+}
+
+/* ===== SMOOTH ANIMATIONS ===== */
+* {
+    transition-property: color, background-color, border-color, box-shadow;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+}
+
+button:active {
+    transition-duration: 100ms;
+}
+
+/* ===== FOCUS STYLES ===== */
+:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* ===== ACCESSIBILITY ===== */
+@prefers-reduced-motion {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
