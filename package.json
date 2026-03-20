@@ -1,0 +1,27 @@
+{
+  "name": "3d-massing-editor",
+  "version": "1.0.0",
+  "description": "Production-quality browser-based 3D building massing editor using Three.js",
+  "type": "module",
+  "main": "src/main.js",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "dev:node": "npx http-server"
+  },
+  "keywords": [
+    "3d",
+    "three.js",
+    "massing",
+    "architecture",
+    "building",
+    "far",
+    "urban-design"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {},
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
