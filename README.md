@@ -46,6 +46,8 @@ space/
 ```
 
 ### File Purpose Guide
+https://github.com/user-attachments/assets/a9e120e3-0cc8-45f0-89d5-cc411896d1f1
+
 
 | Module | Purpose |
 |--------|---------|
